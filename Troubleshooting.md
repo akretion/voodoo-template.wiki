@@ -8,7 +8,7 @@ Note: Docker images are stacked, so for instance the 1.6 GB size of Voodoo alrea
 
 Chances are nothing is using the images without any tag. Typically when you update an image with docker pull it will leave the  old image untagged occupying space.
 
-You can remove the old untagged images with:
+**You can remove the old untagged images with:**
 ```
 docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
 ```
@@ -23,6 +23,11 @@ Now by accident, some container may have been stopped without being removed. You
 docker ps -a
 ```
 
+**To remove all stopped Docker images (no risk for Voodoo), simply do:**
+```
+docker rm $(docker ps -a -q)
+```
+Also consider rm -f option if it fails for some reason.
 
 ## Docker container is already assigned
 
