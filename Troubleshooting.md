@@ -1,3 +1,29 @@
+## House cleaning of Docker old images or containers:
+To see all your Docker images:
+```
+docker images
+```
+
+Note: Docker images are stacked, so for instance the 1.6 GB size of Voodoo already include the size of the Devstep image and the size of the Ubuntu Trusty image.
+
+Chances are nothing is using the images without any tag. Typically when you update an image with docker pull it will leave the  old image untagged occupying space.
+
+You can remove the old untagged images with:
+```
+docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
+```
+
+To see your running containers:
+```
+docker ps
+```
+
+Now by accident, some container may have been stopped without being removed. You can see all of them with:
+```
+docker ps -a
+```
+
+
 ## Docker container is already assigned
 
 Use docker rm -f sha1 to remove the old container, for instance:
