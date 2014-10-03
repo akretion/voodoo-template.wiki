@@ -1,6 +1,6 @@
-## You may need to update 2 things in an existing Voodoo project: the **Docker Voodoo base image** and the **ak** script
+You may need to update 2 things in an existing Voodoo project: the **Docker Voodoo base image** and the **ak** script.
 
-you can update the Docker base image doing:
+You can update the Docker base image doing:
 
 ```text
 docker pull akretion/voodoo
