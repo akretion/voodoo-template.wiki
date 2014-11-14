@@ -44,3 +44,14 @@ Odoo will run on port 8069
 rvalyi@rvalyi-laptop:~/DEV/voodoo6$ docker rm -f bfeba10fbc8a
 bfeba10fbc8a
 ```
+
+## Pushing to a repo with non standard 22 port
+
+Set up your repo remote normally. But edit your .ssh/config and set something like:
+
+```
+Host server_ip
+HostName server_ip
+Port 4019
+User root
+```
