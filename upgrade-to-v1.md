@@ -1,4 +1,13 @@
+update your docker to Docker 1.5+ for instance with:
+
+```
+curl -sSL https://get.docker.com/ubuntu/ | sudo sh
+```
+
+then update your Docker image:
+```
 docker pull akretion/voodoo
+```
 
 # then in your project repo:
 voodoo run
